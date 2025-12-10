@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Housekeeping Manager Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1%;
+        }
+        
+        .container {
+            max-width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            padding: 15px 1%;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f7fafc;
+            overflow-x: auto;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 12px 8px;
+            text-align: center;
+            background: #edf2f7;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab:hover {
+            background: #e2e8f0;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .content {
+            padding: 1%;
+            display: none;
+        }
+        
+        .content.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 6px;
+        }
+        
+        .section h3 {
+            font-size: 1em;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .section p, .section li {
+            font-size: 0.85em;
+            line-height: 1.6;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+        
+        .section ul {
+            margin-left: 18px;
+        }
+        
+        .checklist {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            background: white;
+            margin: 6px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .checklist:hover {
+            background: #edf2f7;
+            transform: translateX(3px);
+        }
+        
+        .checklist input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .checklist.checked {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+        
+        .tip {
+            background: #fef5e7;
+            border-left: 4px solid #f39c12;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .tip strong {
+            color: #e67e22;
+            font-size: 0.9em;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin: 3px;
+        }
+        
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin: 10px 0;
+        }
+        
+        .schedule-item {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            border: 2px solid #e2e8f0;
+            text-align: center;
+        }
+        
+        .schedule-item h4 {
+            font-size: 0.9em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .schedule-item p {
+            font-size: 0.75em;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏨 Housekeeping Manager Guide</h1>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('basics')">Basics</button>
+            <button class="tab" onclick="showTab('daily')">Daily Tasks</button>
+            <button class="tab" onclick="showTab('team')">Team Mgmt</button>
+            <button class="tab" onclick="showTab('standards')">Standards</button>
+            <button class="tab" onclick="showTab('inventory')">Inventory</button>
+            <button class="tab" onclick="showTab('cleaning')">Cleaning</button>
+            <button class="tab" onclick="showTab('safety')">Safety</button>
+            <button class="tab" onclick="showTab('guests')">Guests</button>
+            <button class="tab" onclick="showTab('budget')">Budget</button>
+            <button class="tab" onclick="showTab('tips')">Pro Tips</button>
+        </div>
+        
+        <div id="basics" class="content active">
+            <div class="section">
+                <h3>📋 What is Housekeeping Management?</h3>
+                <p>Housekeeping management involves overseeing cleaning operations, managing staff, maintaining quality standards, and ensuring guest satisfaction in hotels, hospitals, or facilities.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🏢 Types of Housekeeping</h3>
+                <p><strong>Domestic Housekeeping:</strong> Private homes, apartments, and residential properties.</p>
+                <p><strong>Institutional Housekeeping:</strong> Hotels, resorts, hospitals, schools, offices, and commercial buildings.</p>
+                <p><strong>Industrial Housekeeping:</strong> Factories, warehouses, and manufacturing facilities.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🎯 Key Responsibilities</h3>
+                <ul>
+                    <li>Supervise housekeeping staff and schedules</li>
+                    <li>Maintain cleanliness standards across all areas</li>
+                    <li>Manage inventory and supplies</li>
+                    <li>Train and develop team members</li>
+                    <li>Coordinate with other departments</li>
+                    <li>Handle guest complaints and special requests</li>
+                    <li>Budget management and cost control</li>
+                    <li>Ensure safety and hygiene protocols</li>
+                    <li>Conduct quality inspections</li>
+                    <li>Plan preventive maintenance schedules</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>💼 Essential Skills Needed</h3>
+                <span class="badge">Leadership</span>
+                <span class="badge">Organization</span>
+                <span class="badge">Communication</span>
+                <span class="badge">Time Management</span>
+                <span class="badge">Attention to Detail</span>
+                <span class="badge">Problem Solving</span>
+                <span class="badge">Quality Control</span>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Getting Started Tip:</strong> Focus on building strong relationships with your team. A motivated team is the foundation of excellent housekeeping service.
+            </div>
+            
+            <div class="section">
+                <h3>📈 First 30 Days as Manager</h3>
+                <p><strong>Week 1:</strong> Learn all areas, meet staff individually, understand current processes and challenges.</p>
+                <p><strong>Week 2:</strong> Shadow experienced staff, review inventory systems, assess training needs.</p>
+                <p><strong>Week 3:</strong> Implement small improvements, establish communication routines, build trust with team.</p>
+                <p><strong>Week 4:</strong> Set clear goals, address urgent issues, plan long-term improvements.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🔑 Core Competencies</h3>
+                <p><strong>Technical Skills:</strong> Understanding of cleaning methods, chemicals, equipment operation, textile care, and sanitation standards.</p>
+                <p><strong>Management Skills:</strong> Staff scheduling, inventory control, quality assurance, budget management, and report writing.</p>
+                <p><strong>Soft Skills:</strong> Active listening, empathy, patience, conflict resolution, cultural sensitivity, and adaptability.</p>
+            </div>
+            
+            <div class="section">
+                <h3>📚 Industry Terminology</h3>
+                <p><strong>Turndown Service:</strong> Evening service to prepare room for sleep (fold down covers, close curtains, leave chocolates)</p>
+                <p><strong>DND:</strong> Do Not Disturb - guest requests no housekeeping service</p>
+                <p><strong>MUR:</strong> Make Up Room - guest wants room cleaned during stay</p>
+                <p><strong>OOO:</strong> Out of Order - room unavailable due to maintenance</p>
+                <p><strong>OOS:</strong> Out of Service - room temporarily unavailable</p>
+                <p><strong>VD:</strong> Vacant Dirty - guest checked out, room needs cleaning</p>
+                <p><strong>VC:</strong> Vacant Clean - room ready for next guest</p>
+                <p><strong>OCC:</strong> Occupied - guest currently staying in room</p>
+            </div>
+        </div>
+        
+        <div id="daily" class="content">
+            <div class="section">
+                <h3>🌅 Morning Routine (6:00 AM - 9:00 AM)</h3>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Review overnight reports and special requests</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Check staff attendance and assignments</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Conduct morning briefing with team</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Inspect common areas and lobby</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Distribute room assignments</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>☀️ Mid-Day Tasks (9:00 AM - 3:00 PM)</h3>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Monitor room cleaning progress</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Conduct random quality inspections</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Address guest concerns immediately</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Coordinate with maintenance for repairs</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Check linen inventory and supplies</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Update room status in system</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>🌆 Evening Tasks (3:00 PM - 6:00 PM)</h3>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Review day's completed work</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Plan next day's assignments</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Submit end-of-day reports</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Order supplies for next day</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>📅 Weekly Tasks</h3>
+                <p><strong>Monday:</strong> Staff meeting, review weekend reports, set weekly goals</p>
+                <p><strong>Tuesday:</strong> Deep clean public areas, equipment maintenance checks</p>
+                <p><strong>Wednesday:</strong> Inventory audit, supplier coordination</p>
+                <p><strong>Thursday:</strong> Staff training session, quality audits</p>
+                <p><strong>Friday:</strong> Weekly reports, schedule next week, prepare for weekend</p>
+            </div>
+            
+            <div class="section">
+                <h3>📆 Monthly Tasks</h3>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Complete monthly budget review</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Conduct staff performance reviews</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Deep clean all storage areas</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Review and update SOP documents</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Inspect all equipment and tools</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Safety training and drills</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>📋 Daily Reports & Documentation</h3>
+                <p><strong>Room Status Report:</strong> Track cleaned rooms, pending rooms, OOO rooms, discrepancies with front desk</p>
+                <p><strong>Attendance Log:</strong> Staff present, absent, late arrivals, overtime hours</p>
+                <p><strong>Lost & Found:</strong> Document items found, location, date, description, disposition</p>
+                <p><strong>Incident Reports:</strong> Any accidents, injuries, guest complaints, damage</p>
+                <p><strong>Supply Usage:</strong> Track chemical consumption, linen usage, amenity restocking</p>
+            </div>
+            
+            <div class="section">
+                <h3>⏰ Time Management Matrix</h3>
+                <p><strong>Urgent & Important:</strong> Guest complaints, safety issues, critical repairs - do immediately</p>
+                <p><strong>Not Urgent but Important:</strong> Training, planning, preventive maintenance - schedule time</p>
+                <p><strong>Urgent but Not Important:</strong> Some calls, minor interruptions - delegate when possible</p>
+                <p><strong>Not Urgent & Not Important:</strong> Time wasters, busy work - eliminate or minimize</p>
+            </div>
+        </div>
+        
+        <div id="team" class="content">
+            <div class="section">
+                <h3>👥 Staff Management Basics</h3>
+                <p><strong>Scheduling:</strong> Create balanced schedules considering workload, staff availability, and peak times. Ensure adequate coverage during busy periods.</p>
+                <p><strong>Training:</strong> Provide regular training on cleaning techniques, safety procedures, and customer service. Use hands-on demonstrations.</p>
+                <p><strong>Communication:</strong> Hold daily briefings and maintain open channels. Use clear, simple instructions.</p>
+            </div>
+            
+            <div class="section">
+                <h3>📊 Performance Management</h3>
+                <ul>
+                    <li>Set clear expectations and quality standards</li>
+                    <li>Conduct regular performance reviews</li>
+                    <li>Provide constructive feedback promptly</li>
+                    <li>Recognize and reward good performance</li>
+                    <li>Address issues professionally and quickly</li>
+                    <li>Document all performance discussions</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🎓 Training Topics to Cover</h3>
+                <div class="schedule-grid">
+                    <div class="schedule-item">
+                        <h4>Week 1</h4>
+                        <p>Basic cleaning techniques</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h4>Week 2</h4>
+                        <p>Safety & hygiene</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h4>Week 3</h4>
+                        <p>Guest service skills</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h4>Week 4</h4>
+                        <p>Equipment usage</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Leadership Tip:</strong> Lead by example. Show your team the standards by demonstrating tasks yourself. This builds respect and credibility.
+            </div>
+            
+            <div class="section">
+                <h3>🗣️ Effective Communication Strategies</h3>
+                <p><strong>Daily Briefings:</strong> Keep them short (10-15 min), cover priorities, safety reminders, and recognize achievements.</p>
+                <p><strong>One-on-One Meetings:</strong> Schedule weekly with supervisors, monthly with all staff. Listen actively to concerns.</p>
+                <p><strong>Written Communication:</strong> Use clear, simple language. Post updates on bulletin boards. Use group messaging apps.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🎖️ Motivation Techniques</h3>
+                <ul>
+                    <li>Employee of the Month recognition</li>
+                    <li>Spot bonuses for exceptional work</li>
+                    <li>Public praise in team meetings</li>
+                    <li>Career development opportunities</li>
+                    <li>Flexible scheduling when possible</li>
+                    <li>Team building activities</li>
+                    <li>Birthday and milestone celebrations</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>⚖️ Handling Difficult Situations</h3>
+                <p><strong>Conflict Resolution:</strong> Address issues privately, hear both sides, remain neutral, focus on solutions not blame.</p>
+                <p><strong>Disciplinary Actions:</strong> Follow progressive discipline (verbal warning → written warning → suspension → termination). Document everything.</p>
+                <p><strong>Poor Performance:</strong> Identify root cause, provide additional training, set improvement timeline with measurable goals.</p>
+            </div>
+            
+            <div class="section">
+                <h3>📝 Staff Scheduling Best Practices</h3>
+                <p><strong>Consider These Factors:</strong></p>
+                <ul>
+                    <li>Occupancy forecasts and expected check-ins/outs</li>
+                    <li>Staff skill levels and experience</li>
+                    <li>Special events or groups</li>
+                    <li>Staff availability and time-off requests</li>
+                    <li>Labor budget and overtime limits</li>
+                    <li>Peak and slow periods during week</li>
+                </ul>
+                <p><strong>Scheduling Tips:</strong> Post schedules 2 weeks in advance, rotate weekend shifts fairly, maintain adequate coverage at all times.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🎯 Performance Metrics for Staff</h3>
+                <p><strong>Productivity:</strong> Rooms cleaned per shift, time per room, completion rate</p>
+                <p><strong>Quality:</strong> Inspection scores, guest complaints, repeat mistakes</p>
+                <p><strong>Reliability:</strong> Attendance rate, punctuality, overtime</p>
+                <p><strong>Teamwork:</strong> Helping others, communication, attitude</p>
+                <p><strong>Development:</strong> Training completion, skill improvement, initiative</p>
+            </div>
+            
+            <div class="section">
+                <h3>🏆 Recognition Programs</h3>
+                <p><strong>Daily:</strong> Verbal praise for good work, thank you notes</p>
+                <p><strong>Weekly:</strong> Team meeting shout-outs, small rewards</p>
+                <p><strong>Monthly:</strong> Employee of the Month with certificate and gift card</p>
+                <p><strong>Quarterly:</strong> Performance bonuses, extra time off</p>
+                <p><strong>Annual:</strong> Service awards, major recognition at company event</p>
+            </div>
+            
+            <div class="section">
+                <h3>🗣️ Effective Feedback Delivery</h3>
+                <p><strong>Positive Feedback:</strong> Be specific, timely, public when appropriate. "Great job on room 305, the bathroom was spotless!"</p>
+                <p><strong>Constructive Feedback:</strong> Be private, focus on behavior not person, offer solutions. "I noticed the corners weren't vacuumed. Let me show you a technique."</p>
+                <p><strong>Feedback Sandwich:</strong> Start with positive, address issue, end with encouragement</p>
+            </div>
+        </div>
+        
+        <div id="standards" class="content">
+            <div class="section">
+                <h3>⭐ Quality Standards Checklist</h3>
+                <p><strong>Guest Rooms:</strong></p>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Beds made with crisp, wrinkle-free linens</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>All surfaces dust-free and polished</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Bathroom spotless and sanitized</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Floors vacuumed/mopped with no debris</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>All amenities fully stocked</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>No unpleasant odors present</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>🔍 Inspection Process</h3>
+                <p><strong>Daily Inspections:</strong> Check 20% of cleaned rooms randomly each day to ensure standards are maintained consistently.</p>
+                <p><strong>What to Look For:</strong></p>
+                <ul>
+                    <li>Corners and edges are properly cleaned</li>
+                    <li>Light fixtures and switches are dust-free</li>
+                    <li>Mirrors and glass are streak-free</li>
+                    <li>Furniture is properly arranged</li>
+                    <li>All electrical equipment works</li>
+                    <li>Temperature and lighting are appropriate</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>📝 Documentation</h3>
+                <p>Keep detailed records of inspections, issues found, and corrective actions taken. Use a standard form for consistency.</p>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Quality Tip:</strong> Train staff to do their own self-inspection before leaving each room. This catches issues early and builds accountability.
+            </div>
+            
+            <div class="section">
+                <h3>🛏️ Room Cleaning Time Standards</h3>
+                <p><strong>Checkout Room:</strong> 25-30 minutes (full cleaning, linen change, deep clean bathroom)</p>
+                <p><strong>Stayover Room:</strong> 15-20 minutes (light cleaning, refresh amenities, tidy up)</p>
+                <p><strong>VIP Room:</strong> 35-40 minutes (extra attention to detail, special amenities)</p>
+                <p><strong>Public Restroom:</strong> 20-25 minutes per restroom</p>
+            </div>
+            
+            <div class="section">
+                <h3>🏆 Excellence Rating System</h3>
+                <p><strong>5-Star Rating:</strong> Perfect condition, guest-ready, exceeds standards</p>
+                <p><strong>4-Star Rating:</strong> Good condition, minor touch-ups needed</p>
+                <p><strong>3-Star Rating:</strong> Acceptable, requires attention in several areas</p>
+                <p><strong>2-Star Rating:</strong> Below standard, needs immediate correction</p>
+                <p><strong>1-Star Rating:</strong> Unacceptable, requires complete re-cleaning</p>
+            </div>
+            
+            <div class="section">
+                <h3>🔎 Common Issues to Check</h3>
+                <ul>
+                    <li>Hair in bathroom or on bedding</li>
+                    <li>Streaks on mirrors and glass</li>
+                    <li>Dust on hard-to-reach surfaces</li>
+                    <li>Stains on carpets or furniture</li>
+                    <li>Unpleasant odors</li>
+                    <li>Missing or broken amenities</li>
+                    <li>Improper linen tucking</li>
+                    <li>Trash not emptied completely</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>✅ Room Inspection Checklist</h3>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Bed properly made with tight corners</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>All furniture dusted and polished</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Windows and mirrors clean</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Bathroom sanitized and supplies stocked</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Floors vacuumed/mopped, no spots</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>All lights and electronics working</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Temperature set correctly (72°F)</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>No unusual odors present</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Room amenities complete and arranged</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>📊 Quality Audit Scoring</h3>
+                <p><strong>Critical Defects (Auto-Fail):</strong> Hair on bed, dirty bathroom, visible dirt, broken items, safety hazards</p>
+                <p><strong>Major Defects (5 points each):</strong> Dust visible, improper bed making, missing amenities, stains</p>
+                <p><strong>Minor Defects (2 points each):</strong> Streaks on mirrors, crooked pictures, wrinkled linens</p>
+                <p><strong>Scoring:</strong> 100 points perfect → deduct for defects. Pass = 85+ points</p>
+            </div>
+            
+            <div class="section">
+                <h3>🎓 Training New Inspectors</h3>
+                <p><strong>Step 1:</strong> Review inspection standards and checklist thoroughly</p>
+                <p><strong>Step 2:</strong> Shadow experienced inspector for 5-10 rooms</p>
+                <p><strong>Step 3:</strong> Conduct inspections together, compare findings</p>
+                <p><strong>Step 4:</strong> Solo inspection with supervisor spot-check</p>
+                <p><strong>Step 5:</strong> Independent inspections with weekly calibration</p>
+            </div>
+        </div>
+        
+        <div id="inventory" class="content">
+            <div class="section">
+                <h3>📦 Essential Supplies to Manage</h3>
+                <p><strong>Cleaning Chemicals:</strong></p>
+                <ul>
+                    <li>All-purpose cleaner</li>
+                    <li>Glass cleaner</li>
+                    <li>Bathroom disinfectant</li>
+                    <li>Floor cleaner</li>
+                    <li>Furniture polish</li>
+                </ul>
+                <p><strong>Linens & Textiles:</strong></p>
+                <ul>
+                    <li>Bed sheets and pillowcases</li>
+                    <li>Bath towels and hand towels</li>
+                    <li>Washcloths and bath mats</li>
+                    <li>Duvet covers and blankets</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>📊 Inventory Management Tips</h3>
+                <p><strong>Par Levels:</strong> Establish minimum quantities for each item. Order when stock reaches this level to avoid shortages.</p>
+                <p><strong>Regular Counts:</strong> Conduct weekly inventory counts. Track usage patterns to predict needs.</p>
+                <p><strong>Storage:</strong> Keep storage areas organized and labeled. Use FIFO method (First In, First Out).</p>
+                <p><strong>Cost Control:</strong> Monitor consumption rates and identify wastage. Train staff on proper product usage.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🔄 Ordering Process</h3>
+                <ol>
+                    <li>Check current inventory levels</li>
+                    <li>Calculate needs based on occupancy forecast</li>
+                    <li>Submit order requests to purchasing</li>
+                    <li>Verify deliveries against orders</li>
+                    <li>Store items properly and update records</li>
+                </ol>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Budget Tip:</strong> Negotiate contracts with suppliers for bulk pricing. Review vendors quarterly to ensure best value.
+            </div>
+            
+            <div class="section">
+                <h3>🧴 Guest Room Amenities</h3>
+                <p><strong>Bathroom:</strong> Shampoo, conditioner, body wash, lotion, soap, dental kit, shower cap, tissues</p>
+                <p><strong>Bedroom:</strong> Notepad, pen, phone directory, TV remote, room service menu, laundry bag</p>
+                <p><strong>Minibar:</strong> Snacks, beverages, glasses, bottle opener, price list</p>
+            </div>
+            
+            <div class="section">
+                <h3>📋 Linen Par Levels Formula</h3>
+                <p><strong>Standard Formula:</strong> (Number of beds × 3) + 20% buffer = Total sheets needed</p>
+                <p><strong>Example:</strong> 100 beds × 3 = 300 sheets + 60 (20% buffer) = 360 total sheets</p>
+                <p><strong>Breakdown:</strong> 1 set on bed + 1 set in housekeeping + 1 set in laundry</p>
+            </div>
+            
+            <div class="section">
+                <h3>🧹 Equipment Maintenance Schedule</h3>
+                <p><strong>Daily:</strong> Clean vacuum filters, empty water from steamers, wipe down equipment</p>
+                <p><strong>Weekly:</strong> Deep clean vacuum bags, inspect power cords, lubricate moving parts</p>
+                <p><strong>Monthly:</strong> Professional servicing of major equipment, replace worn parts</p>
+            </div>
+            
+            <div class="section">
+                <h3>💰 Cost Control Measures</h3>
+                <ul>
+                    <li>Use dilution systems for chemicals to prevent waste</li>
+                    <li>Train staff on proper product usage amounts</li>
+                    <li>Implement linen reuse programs for guests</li>
+                    <li>Track consumption per room/per day</li>
+                    <li>Repair items before replacing when possible</li>
+                    <li>Buy in bulk but avoid overstocking</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🏷️ Inventory Control Systems</h3>
+                <p><strong>Perpetual Inventory:</strong> Update counts after every transaction, real-time tracking</p>
+                <p><strong>Periodic Inventory:</strong> Physical counts weekly or monthly</p>
+                <p><strong>ABC Analysis:</strong> Categorize items by value and usage frequency</p>
+                <p>A-items: High value, tight control (expensive chemicals, electronics)</p>
+                <p>B-items: Moderate value, normal control (towels, amenities)</p>
+                <p>C-items: Low value, simple control (trash bags, cleaning cloths)</p>
+            </div>
+            
+            <div class="section">
+                <h3>📦 Storage Organization Tips</h3>
+                <ul>
+                    <li>Label everything clearly with contents and dates</li>
+                    <li>Store heavy items on lower shelves</li>
+                    <li>Keep frequently used items at eye level</li>
+                    <li>Group similar items together</li>
+                    <li>Maintain clear aisles for safety</li>
+                    <li>Use transparent containers when possible</li>
+                    <li>Implement FIFO rotation system</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🔍 Preventing Inventory Loss</h3>
+                <p><strong>Theft Prevention:</strong> Lock storage areas, limit access, conduct regular audits, use sign-out sheets</p>
+                <p><strong>Wastage Prevention:</strong> Proper training, right-sized portions, quality control, equipment maintenance</p>
+                <p><strong>Damage Prevention:</strong> Proper storage conditions, careful handling, regular inspections</p>
+            </div>
+            
+            <div class="section">
+                <h3>📈 Forecasting Supply Needs</h3>
+                <p><strong>Formula:</strong> (Average daily usage × Days until delivery) + Safety stock = Order quantity</p>
+                <p><strong>Example:</strong> Use 50 bottles cleaner/day, 7-day delivery, 20% safety stock</p>
+                <p>Calculation: (50 × 7) + (350 × 0.20) = 350 + 70 = 420 bottles to order</p>
+            </div>
+        </div>
+        
+        <div id="cleaning" class="content">
+            <div class="section">
+                <h3>🛏️ Room Cleaning Step-by-Step</h3>
+                <p><strong>Step 1 - Enter & Ventilate:</strong> Knock and announce, open windows, turn on lights, assess room condition</p>
+                <p><strong>Step 2 - Strip Bed:</strong> Remove all linens and place in laundry bag, check for damage or stains</p>
+                <p><strong>Step 3 - Clear Trash:</strong> Empty all wastebaskets, remove used amenities, check under furniture</p>
+                <p><strong>Step 4 - Dust High to Low:</strong> Start with ceiling corners, work down to furniture, picture frames, lamps</p>
+                <p><strong>Step 5 - Clean Bathroom:</strong> See bathroom cleaning section below</p>
+                <p><strong>Step 6 - Make Bed:</strong> Use hospital corners, ensure no wrinkles, fluff pillows</p>
+                <p><strong>Step 7 - Vacuum/Mop:</strong> Move furniture, vacuum edges, spot clean stains</p>
+                <p><strong>Step 8 - Final Touches:</strong> Replace amenities, adjust curtains, check temperature, do final walk-through</p>
+            </div>
+            
+            <div class="section">
+                <h3>🚿 Bathroom Cleaning Procedure</h3>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Spray all surfaces with disinfectant, let sit 5 minutes</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Clean toilet (inside, outside, base, behind)</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Scrub shower/tub walls, fixtures, drain</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Clean sink, faucet, and countertop</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Polish mirrors and glass surfaces</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Mop floor starting from back to door</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Restock towels, amenities, toilet paper</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>🧽 Cleaning Techniques</h3>
+                <p><strong>Top to Bottom:</strong> Always clean from high surfaces down to prevent re-contaminating cleaned areas</p>
+                <p><strong>Wet to Dry:</strong> Clean wet areas first, then dry areas to avoid spreading moisture</p>
+                <p><strong>Clean to Dirty:</strong> Start with cleaner areas, finish with dirtiest areas</p>
+                <p><strong>Circular Motion:</strong> Use circular motions for scrubbing, straight lines for polishing</p>
+            </div>
+            
+            <div class="section">
+                <h3>🧪 Chemical Usage Guide</h3>
+                <p><strong>All-Purpose Cleaner:</strong> Dilute 1:10 ratio, use on most surfaces</p>
+                <p><strong>Disinfectant:</strong> Use full strength, allow 5-10 min contact time</p>
+                <p><strong>Glass Cleaner:</strong> Use sparingly, buff with microfiber cloth</p>
+                <p><strong>Toilet Bowl Cleaner:</strong> Apply under rim, let sit, scrub thoroughly</p>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Efficiency Tip:</strong> Carry all supplies in a caddy to avoid multiple trips. Have a system and follow the same order every time.
+            </div>
+            
+            <div class="section">
+                <h3>🪣 Proper Tool Usage</h3>
+                <p><strong>Microfiber Cloths:</strong> Use different colors for different areas (blue=glass, yellow=bathroom, red=toilet)</p>
+                <p><strong>Vacuum:</strong> Use correct attachments, overlap strokes, adjust height for carpet type</p>
+                <p><strong>Mop:</strong> Change water when dirty, use figure-8 motion, don't over-saturate</p>
+            </div>
+            
+            <div class="section">
+                <h3>✨ Deep Cleaning Tasks</h3>
+                <p><strong>Monthly:</strong> Move furniture and clean behind, wash walls and baseboards, shampoo carpets</p>
+                <p><strong>Quarterly:</strong> Clean upholstery, wash curtains and drapes, polish wood furniture</p>
+                <p><strong>Annually:</strong> Strip and refinish floors, deep clean HVAC vents, clean light fixtures</p>
+            </div>
+            
+            <div class="section">
+                <h3>🛁 Stain Removal Guide</h3>
+                <p><strong>Carpet Stains:</strong></p>
+                <p>Coffee/Tea: Blot, apply vinegar solution, rinse, dry</p>
+                <p>Wine: Blot, salt application, club soda, enzyme cleaner</p>
+                <p>Ink: Rubbing alcohol, blot gently, cold water rinse</p>
+                <p>Grease: Cornstarch absorb, dish soap, warm water</p>
+                <p><strong>Fabric Stains:</strong></p>
+                <p>Blood: Cold water immediately, hydrogen peroxide, enzyme cleaner</p>
+                <p>Makeup: Dish soap, gentle scrub, launder normally</p>
+                <p>Gum: Ice to harden, scrape off, vinegar solution</p>
+            </div>
+            
+            <div class="section">
+                <h3>🪟 Window Cleaning Mastery</h3>
+                <p><strong>Best Technique:</strong></p>
+                <ol>
+                    <li>Remove dust and debris with dry cloth</li>
+                    <li>Apply cleaning solution (1:10 vinegar:water)</li>
+                    <li>Scrub with microfiber or squeegee</li>
+                    <li>Wipe edges with dry cloth</li>
+                    <li>Polish with newspaper for shine</li>
+                </ol>
+                <p><strong>Avoid:</strong> Direct sunlight (causes streaks), dirty tools, too much solution</p>
+            </div>
+            
+            <div class="section">
+                <h3>🌬️ Odor Management</h3>
+                <p><strong>Source Identification:</strong> Locate source before masking (check drains, AC, carpet, trash)</p>
+                <p><strong>Natural Solutions:</strong> Baking soda on carpets, vinegar for smoke, activated charcoal, open windows</p>
+                <p><strong>Commercial Solutions:</strong> Enzymatic cleaners for organic odors, ozone generators for severe cases</p>
+                <p><strong>Prevention:</strong> Regular deep cleaning, proper ventilation, quick spill cleanup</p>
+            </div>
+            
+            <div class="section">
+                <h3>🔧 Minor Maintenance Skills</h3>
+                <ul>
+                    <li>Unclog drains with plunger or snake</li>
+                    <li>Replace light bulbs and batteries</li>
+                    <li>Tighten loose screws on fixtures</li>
+                    <li>Touch up paint on small chips</li>
+                    <li>Reset circuit breakers</li>
+                    <li>Replace toilet flappers</li>
+                    <li>Fix running toilets</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="safety" class="content">
+            <div class="section">
+                <h3>⚠️ Safety First Principles</h3>
+                <p>Safety is the top priority in housekeeping. Train all staff on proper procedures and enforce safety rules consistently.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🧤 Personal Protective Equipment (PPE)</h3>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Wear gloves when handling chemicals or bodily fluids</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Use eye protection for chemical mixing</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Wear non-slip, closed-toe shoes</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Use back support belt for heavy lifting</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Wear mask when using aerosol products</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>🚨 Emergency Procedures</h3>
+                <p><strong>Chemical Spill:</strong> Evacuate area, ventilate, use spill kit, contact supervisor immediately</p>
+                <p><strong>Injury:</strong> Stop work, apply first aid, report to supervisor, complete incident report</p>
+                <p><strong>Fire:</strong> Pull alarm, evacuate safely, call emergency services, do not use elevators</p>
+                <p><strong>Guest Emergency:</strong> Stay calm, call for help, provide assistance if trained, secure area</p>
+            </div>
+            
+            <div class="section">
+                <h3>🏋️ Safe Lifting Techniques</h3>
+                <ul>
+                    <li>Bend at knees, not at waist</li>
+                    <li>Keep load close to body</li>
+                    <li>Lift with leg muscles, not back</li>
+                    <li>Avoid twisting while carrying</li>
+                    <li>Ask for help with heavy items (over 50 lbs)</li>
+                    <li>Use carts and equipment when available</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>☣️ Biohazard Handling</h3>
+                <p><strong>Blood/Bodily Fluids:</strong> Wear gloves, use paper towels to absorb, disinfect area, dispose in red bag</p>
+                <p><strong>Sharp Objects:</strong> Never reach blindly, use tongs or forceps, dispose in sharps container</p>
+                <p><strong>Contaminated Linens:</strong> Bag immediately, don't shake, wash separately at high temperature</p>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Safety Reminder:</strong> If you're unsure about a safety procedure, stop and ask. No job is urgent enough to risk injury.
+            </div>
+            
+            <div class="section">
+                <h3>⚡ Electrical Safety</h3>
+                <ul>
+                    <li>Inspect cords for damage before use</li>
+                    <li>Never use equipment with wet hands</li>
+                    <li>Unplug equipment when not in use</li>
+                    <li>Don't overload electrical outlets</li>
+                    <li>Keep water away from electrical sources</li>
+                    <li>Report any electrical issues immediately</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🧪 Chemical Safety Rules</h3>
+                <ul>
+                    <li>Read all labels and Safety Data Sheets (SDS)</li>
+                    <li>Never mix different chemicals</li>
+                    <li>Store chemicals in original containers</li>
+                    <li>Keep chemicals away from food areas</li>
+                    <li>Ensure proper ventilation when using</li>
+                    <li>Know location of eyewash stations</li>
+                    <li>Dispose of chemicals properly</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🚪 Workplace Safety</h3>
+                <p><strong>Prevent Slips/Falls:</strong> Place wet floor signs, clean spills immediately, wear proper footwear</p>
+                <p><strong>Cart Safety:</strong> Don't overload, push don't pull, watch for pedestrians, park securely on slopes</p>
+                <p><strong>Ladder Safety:</strong> Inspect before use, maintain 3-point contact, don't lean or overreach</p>
+            </div>
+            
+            <div class="section">
+                <h3>🏥 First Aid Essentials</h3>
+                <p><strong>First Aid Kit Contents:</strong> Bandages, gauze, antiseptic, gloves, scissors, tweezers, cold pack, eye wash</p>
+                <p><strong>Common Injuries:</strong></p>
+                <p>Cuts: Apply pressure, clean wound, bandage, report if severe</p>
+                <p>Burns: Cool water 10-15 minutes, cover loosely, seek medical help</p>
+                <p>Back Strain: Stop activity, ice/heat, rest, report to supervisor</p>
+                <p>Chemical Contact: Flush with water 15 minutes, check SDS, seek medical attention</p>
+            </div>
+            
+            <div class="section">
+                <h3>🔥 Fire Safety Protocol</h3>
+                <p><strong>RACE:</strong></p>
+                <p>R - Rescue anyone in immediate danger</p>
+                <p>A - Alarm: Pull fire alarm, call emergency</p>
+                <p>C - Confine: Close doors to contain fire</p>
+                <p>E - Evacuate: Use nearest safe exit</p>
+                <p><strong>PASS (Fire Extinguisher):</strong></p>
+                <p>P - Pull the pin</p>
+                <p>A - Aim at base of fire</p>
+                <p>S - Squeeze handle</p>
+                <p>S - Sweep side to side</p>
+            </div>
+            
+            <div class="section">
+                <h3>🦠 Infection Control</h3>
+                <p><strong>Hand Hygiene:</strong> Wash hands before/after each room, use hand sanitizer, avoid touching face</p>
+                <p><strong>Cross-Contamination Prevention:</strong> Separate clean and dirty items, use color-coded cloths, change gloves between rooms</p>
+                <p><strong>High-Touch Surfaces:</strong> Door handles, light switches, remote controls, phones - disinfect thoroughly</p>
+            </div>
+            
+            <div class="section">
+                <h3>⚠️ Hazard Communication</h3>
+                <p><strong>Safety Data Sheets (SDS):</strong> Available for all chemicals, review before use, know emergency procedures</p>
+                <p><strong>GHS Labels:</strong> Understand pictograms (flame, skull, exclamation, corrosion, etc.)</p>
+                <p><strong>Training:</strong> All staff must complete hazard communication training annually</p>
+            </div>
+        </div>
+        
+        <div id="guests" class="content">
+            <div class="section">
+                <h3>😊 Guest Service Excellence</h3>
+                <p>Outstanding guest service differentiates good housekeeping from exceptional housekeeping. Every interaction matters.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🎯 Service Standards</h3>
+                <p><strong>The 10/5 Rule:</strong> At 10 feet make eye contact and smile. At 5 feet greet the guest verbally.</p>
+                <p><strong>HEART Service:</strong></p>
+                <p>H - Hear the guest completely</p>
+                <p>E - Empathize with their situation</p>
+                <p>A - Apologize and take action</p>
+                <p>R - Resolve the issue quickly</p>
+                <p>T - Thank them and follow up</p>
+            </div>
+            
+            <div class="section">
+                <h3>📞 Handling Guest Requests</h3>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Acknowledge request immediately with positive attitude</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Write down all details clearly</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Give realistic timeframe (under-promise, over-deliver)</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Prioritize based on urgency</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Complete request as promised</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Follow up to ensure satisfaction</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>😤 Complaint Resolution</h3>
+                <p><strong>Step 1 - Listen Actively:</strong> Don't interrupt, show empathy, take notes</p>
+                <p><strong>Step 2 - Apologize Sincerely:</strong> "I'm sorry this happened" (even if not our fault)</p>
+                <p><strong>Step 3 - Take Ownership:</strong> "I will personally handle this"</p>
+                <p><strong>Step 4 - Act Immediately:</strong> Fix the issue or escalate appropriately</p>
+                <p><strong>Step 5 - Compensate When Appropriate:</strong> Room upgrade, amenity, discount</p>
+                <p><strong>Step 6 - Follow Up:</strong> Ensure guest is satisfied with resolution</p>
+            </div>
+            
+            <div class="section">
+                <h3>🌟 VIP Guest Treatment</h3>
+                <p><strong>Pre-Arrival:</strong> Review preferences, special requests, past stay notes</p>
+                <p><strong>Room Preparation:</strong> Extra attention to detail, premium amenities, personalized touches</p>
+                <p><strong>During Stay:</strong> Anticipate needs, provide proactive service, maintain privacy</p>
+                <p><strong>Special Touches:</strong> Welcome note, fresh flowers, favorite beverages, turndown service</p>
+            </div>
+            
+            <div class="section">
+                <h3>🔒 Guest Privacy & Security</h3>
+                <ul>
+                    <li>Always knock and announce before entering</li>
+                    <li>Respect "Do Not Disturb" signs</li>
+                    <li>Never discuss guest information with others</li>
+                    <li>Don't enter room if guest is sleeping</li>
+                    <li>Report suspicious activity immediately</li>
+                    <li>Never give out room numbers or guest info</li>
+                    <li>Keep master keys secure at all times</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>💬 Communication Do's and Don'ts</h3>
+                <p><strong>DO:</strong> Smile, make eye contact, speak clearly, use guest's name, be helpful</p>
+                <p><strong>DON'T:</strong> Use slang, interrupt, argue, make excuses, show frustration, rush guests</p>
+            </div>
+            
+            <div class="section">
+                <h3>🎁 Going Above and Beyond</h3>
+                <ul>
+                    <li>Remember repeat guest preferences</li>
+                    <li>Celebrate special occasions (birthday card, amenity)</li>
+                    <li>Offer to help with luggage or directions</li>
+                    <li>Provide local recommendations</li>
+                    <li>Notice and address needs before asked</li>
+                    <li>Leave personalized notes</li>
+                </ul>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Service Tip:</strong> Every guest interaction is an opportunity to create a memorable experience. Small gestures make big impacts.
+            </div>
+        </div>
+        
+        <div id="budget" class="content">
+            <div class="section">
+                <h3>💵 Budget Management Fundamentals</h3>
+                <p>Effective budget management ensures quality service while controlling costs. Balance between quality and efficiency is key.</p>
+            </div>
+            
+            <div class="section">
+                <h3>📊 Budget Components</h3>
+                <p><strong>Labor Costs (50-60%):</strong> Wages, benefits, overtime, training</p>
+                <p><strong>Supplies (15-20%):</strong> Cleaning products, amenities, linens</p>
+                <p><strong>Equipment (5-10%):</strong> Purchases, repairs, maintenance</p>
+                <p><strong>Uniforms (2-3%):</strong> Purchase, cleaning, replacement</p>
+                <p><strong>Other (10-20%):</strong> Contractors, miscellaneous expenses</p>
+            </div>
+            
+            <div class="section">
+                <h3>📈 Creating Annual Budget</h3>
+                <p><strong>Step 1:</strong> Review last year's actual expenses and variances</p>
+                <p><strong>Step 2:</strong> Forecast occupancy and room count for next year</p>
+                <p><strong>Step 3:</strong> Calculate staffing needs based on forecast</p>
+                <p><strong>Step 4:</strong> Estimate supply costs using consumption data</p>
+                <p><strong>Step 5:</strong> Plan for equipment purchases or replacements</p>
+                <p><strong>Step 6:</strong> Add buffer for unexpected expenses (5-10%)</p>
+                <p><strong>Step 7:</strong> Present to management with justifications</p>
+            </div>
+            
+            <div class="section">
+                <h3>📉 Cost per Occupied Room (CPOR)</h3>
+                <p><strong>Formula:</strong> Total Housekeeping Costs ÷ Number of Occupied Rooms = CPOR</p>
+                <p><strong>Example:</strong> $50,000 monthly costs ÷ 2,000 occupied rooms = $25 CPOR</p>
+                <p><strong>Industry Benchmark:</strong> $15-$30 depending on hotel type and service level</p>
+                <p><strong>Use:</strong> Track monthly to identify trends and control costs</p>
+            </div>
+            
+            <div class="section">
+                <h3>💰 Reducing Labor Costs</h3>
+                <ul>
+                    <li>Optimize scheduling to match occupancy</li>
+                    <li>Reduce overtime through better planning</li>
+                    <li>Cross-train staff for flexibility</li>
+                    <li>Improve productivity through training</li>
+                    <li>Use technology for efficient task assignment</li>
+                    <li>Monitor attendance and reduce absenteeism</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🧴 Reducing Supply Costs</h3>
+                <ul>
+                    <li>Negotiate better pricing with suppliers</li>
+                    <li>Buy in bulk for frequently used items</li>
+                    <li>Use dilution systems to prevent waste</li>
+                    <li>Implement linen reuse programs</li>
+                    <li>Train staff on proper usage amounts</li>
+                    <li>Track consumption and investigate spikes</li>
+                    <li>Use quality products that last longer</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>📋 Monthly Budget Review</h3>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Compare actual vs budgeted expenses</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Analyze variances (>5% needs explanation)</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Review labor hours and overtime</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Check supply consumption rates</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Identify cost-saving opportunities</span>
+                </div>
+                <div class="checklist" onclick="toggleCheck(this)">
+                    <input type="checkbox"><span>Adjust forecast for remaining year</span>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>📊 Key Financial Reports</h3>
+                <p><strong>Daily:</strong> Labor hours, occupancy, rooms cleaned</p>
+                <p><strong>Weekly:</strong> Labor costs, supply usage, productivity metrics</p>
+                <p><strong>Monthly:</strong> Full P&L, budget variance, CPOR analysis</p>
+                <p><strong>Quarterly:</strong> Trend analysis, forecast adjustments</p>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Budget Tip:</strong> Small daily savings add up significantly. Track everything and involve your team in cost-saving initiatives.
+            </div>
+        </div>
+            <div class="section">
+                <h3>📦 Essential Supplies to Manage</h3>
+                <p><strong>Cleaning Chemicals:</strong></p>
+                <ul>
+                    <li>All-purpose cleaner</li>
+                    <li>Glass cleaner</li>
+                    <li>Bathroom disinfectant</li>
+                    <li>Floor cleaner</li>
+                    <li>Furniture polish</li>
+                </ul>
+                <p><strong>Linens & Textiles:</strong></p>
+                <ul>
+                    <li>Bed sheets and pillowcases</li>
+                    <li>Bath towels and hand towels</li>
+                    <li>Washcloths and bath mats</li>
+                    <li>Duvet covers and blankets</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>📊 Inventory Management Tips</h3>
+                <p><strong>Par Levels:</strong> Establish minimum quantities for each item. Order when stock reaches this level to avoid shortages.</p>
+                <p><strong>Regular Counts:</strong> Conduct weekly inventory counts. Track usage patterns to predict needs.</p>
+                <p><strong>Storage:</strong> Keep storage areas organized and labeled. Use FIFO method (First In, First Out).</p>
+                <p><strong>Cost Control:</strong> Monitor consumption rates and identify wastage. Train staff on proper product usage.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🔄 Ordering Process</h3>
+                <ol>
+                    <li>Check current inventory levels</li>
+                    <li>Calculate needs based on occupancy forecast</li>
+                    <li>Submit order requests to purchasing</li>
+                    <li>Verify deliveries against orders</li>
+                    <li>Store items properly and update records</li>
+                </ol>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Budget Tip:</strong> Negotiate contracts with suppliers for bulk pricing. Review vendors quarterly to ensure best value.
+            </div>
+            
+            <div class="section">
+                <h3>🧴 Guest Room Amenities</h3>
+                <p><strong>Bathroom:</strong> Shampoo, conditioner, body wash, lotion, soap, dental kit, shower cap, tissues</p>
+                <p><strong>Bedroom:</strong> Notepad, pen, phone directory, TV remote, room service menu, laundry bag</p>
+                <p><strong>Minibar:</strong> Snacks, beverages, glasses, bottle opener, price list</p>
+            </div>
+            
+            <div class="section">
+                <h3>📋 Linen Par Levels Formula</h3>
+                <p><strong>Standard Formula:</strong> (Number of beds × 3) + 20% buffer = Total sheets needed</p>
+                <p><strong>Example:</strong> 100 beds × 3 = 300 sheets + 60 (20% buffer) = 360 total sheets</p>
+                <p><strong>Breakdown:</strong> 1 set on bed + 1 set in housekeeping + 1 set in laundry</p>
+            </div>
+            
+            <div class="section">
+                <h3>🧹 Equipment Maintenance Schedule</h3>
+                <p><strong>Daily:</strong> Clean vacuum filters, empty water from steamers, wipe down equipment</p>
+                <p><strong>Weekly:</strong> Deep clean vacuum bags, inspect power cords, lubricate moving parts</p>
+                <p><strong>Monthly:</strong> Professional servicing of major equipment, replace worn parts</p>
+            </div>
+            
+            <div class="section">
+                <h3>💰 Cost Control Measures</h3>
+                <ul>
+                    <li>Use dilution systems for chemicals to prevent waste</li>
+                    <li>Train staff on proper product usage amounts</li>
+                    <li>Implement linen reuse programs for guests</li>
+                    <li>Track consumption per room/per day</li>
+                    <li>Repair items before replacing when possible</li>
+                    <li>Buy in bulk but avoid overstocking</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="tips" class="content">
+            <div class="section">
+                <h3>🌟 Time Management Secrets</h3>
+                <ul>
+                    <li>Prioritize rooms based on check-out and check-in times</li>
+                    <li>Block-clean: assign adjacent rooms to reduce travel time</li>
+                    <li>Use color-coded systems for quick identification</li>
+                    <li>Schedule deep cleaning during low occupancy</li>
+                    <li>Keep emergency supplies readily accessible</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>💬 Guest Relations Excellence</h3>
+                <ul>
+                    <li>Respond to requests within 15 minutes</li>
+                    <li>Always smile and greet guests in hallways</li>
+                    <li>Follow up on complaints to ensure satisfaction</li>
+                    <li>Remember repeat guests' preferences</li>
+                    <li>Anticipate needs before guests ask</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🚨 Handling Common Challenges</h3>
+                <p><strong>Staff Shortages:</strong> Cross-train employees, adjust priorities, and maintain a list of on-call staff.</p>
+                <p><strong>Guest Complaints:</strong> Listen actively, apologize sincerely, take immediate action, and follow up.</p>
+                <p><strong>Rush Periods:</strong> Have backup plans, communicate clearly, and support your team actively.</p>
+            </div>
+            
+            <div class="section">
+                <h3>🎯 Career Growth Path</h3>
+                <p>Housekeeping Manager → Executive Housekeeper → Director of Housekeeping → Director of Operations → General Manager</p>
+                <p><strong>Skills to Develop:</strong> Budgeting, technology systems, languages, hospitality management certification.</p>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Success Tip:</strong> Stay calm under pressure. Your team looks to you for guidance, especially during stressful situations. Your composure sets the tone.
+            </div>
+            
+            <div class="section">
+                <h3>📞 Departmental Coordination</h3>
+                <p><strong>Front Desk:</strong> Update room status in real-time, communicate VIP arrivals, coordinate early check-ins/late checkouts</p>
+                <p><strong>Maintenance:</strong> Report repairs immediately, schedule preventive maintenance, coordinate on room blocks</p>
+                <p><strong>Laundry:</strong> Monitor linen supply, report quality issues, coordinate pickup/delivery times</p>
+                <p><strong>Food & Beverage:</strong> Coordinate meeting room setups, banquet cleanups, minibar restocking</p>
+            </div>
+            
+            <div class="section">
+                <h3>💻 Technology Tools</h3>
+                <p><strong>Property Management System (PMS):</strong> Track room status, occupancy, guest preferences</p>
+                <p><strong>Mobile Apps:</strong> Assign tasks, track progress, communicate with staff in real-time</p>
+                <p><strong>Inventory Software:</strong> Monitor stock levels, automate ordering, track costs</p>
+                <p><strong>Quality Management:</strong> Document inspections, track issues, analyze trends</p>
+            </div>
+            
+            <div class="section">
+                <h3>🎓 Continuing Education</h3>
+                <ul>
+                    <li>Attend housekeeping conferences and trade shows</li>
+                    <li>Join professional associations (IEHA, ISSA)</li>
+                    <li>Take online courses in hospitality management</li>
+                    <li>Get certified (CHESP, CHT, RAAHP)</li>
+                    <li>Read industry publications and blogs</li>
+                    <li>Network with other housekeeping managers</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>📊 Key Performance Indicators (KPIs)</h3>
+                <p><strong>Productivity:</strong> Rooms cleaned per person per day (target: 14-16 checkout rooms)</p>
+                <p><strong>Quality:</strong> Guest satisfaction scores, inspection pass rates (target: 95%+)</p>
+                <p><strong>Cost:</strong> Cost per room cleaned (track supplies, labor, overtime)</p>
+                <p><strong>Efficiency:</strong> Average cleaning time per room type</p>
+                <p><strong>Staff:</strong> Turnover rate, absenteeism, training completion</p>
+            </div>
+            
+            <div class="section">
+                <h3>🌍 Sustainability Practices</h3>
+                <ul>
+                    <li>Implement linen reuse programs</li>
+                    <li>Use eco-friendly cleaning products</li>
+                    <li>Install water-saving fixtures</li>
+                    <li>Use microfiber cloths (reduce waste)</li>
+                    <li>Proper recycling programs</li>
+                    <li>Energy-efficient equipment</li>
+                    <li>Bulk dispensers to reduce packaging</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🎯 Setting SMART Goals</h3>
+                <p><strong>Specific:</strong> "Reduce cleaning time per room by 5 minutes"</p>
+                <p><strong>Measurable:</strong> "Achieve 98% inspection pass rate"</p>
+                <p><strong>Achievable:</strong> "Train all staff on new equipment within 3 weeks"</p>
+                <p><strong>Relevant:</strong> "Improve guest satisfaction scores by 10%"</p>
+                <p><strong>Time-bound:</strong> "Implement new system by end of quarter"</p>
+            </div>
+            
+            <div class="section">
+                <h3>🔧 Problem-Solving Framework</h3>
+                <p><strong>Step 1 - Define Problem:</strong> What exactly is wrong? When did it start?</p>
+                <p><strong>Step 2 - Gather Data:</strong> Collect facts, observe, ask questions</p>
+                <p><strong>Step 3 - Identify Root Cause:</strong> Use 5 Whys technique</p>
+                <p><strong>Step 4 - Generate Solutions:</strong> Brainstorm multiple options</p>
+                <p><strong>Step 5 - Select Best Solution:</strong> Evaluate pros/cons, feasibility</p>
+                <p><strong>Step 6 - Implement:</strong> Create action plan with timeline</p>
+                <p><strong>Step 7 - Monitor Results:</strong> Track effectiveness, adjust as needed</p>
+            </div>
+            
+            <div class="section">
+                <h3>📱 Using Technology Effectively</h3>
+                <p><strong>Mobile Apps:</strong> Real-time room assignments, status updates, instant communication</p>
+                <p><strong>Task Management:</strong> Digital checklists, automatic reminders, completion tracking</p>
+                <p><strong>Inventory Systems:</strong> Barcode scanning, automated reordering, usage analytics</p>
+                <p><strong>Guest Feedback:</strong> Online surveys, instant alerts, trend analysis</p>
+                <p><strong>Scheduling Software:</strong> Drag-and-drop scheduling, time-off requests, shift swaps</p>
+            </div>
+            
+            <div class="section">
+                <h3>🌐 Cultural Sensitivity</h3>
+                <p><strong>Diverse Workforce:</strong> Respect different cultures, languages, religions, customs</p>
+                <p><strong>Guest Preferences:</strong> Be aware of cultural norms (room arrangement, food restrictions, privacy)</p>
+                <p><strong>Communication:</strong> Use simple language, be patient, provide translations when needed</p>
+                <p><strong>Training:</strong> Include cultural awareness in staff development</p>
+            </div>
+            
+            <div class="section">
+                <h3>🏆 Benchmarking Best Practices</h3>
+                <ul>
+                    <li>Visit other properties to learn new techniques</li>
+                    <li>Join professional associations for networking</li>
+                    <li>Study industry leaders and award winners</li>
+                    <li>Adapt successful practices to your property</li>
+                    <li>Share your own innovations with others</li>
+                    <li>Participate in industry forums and groups</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>📚 Recommended Reading</h3>
+                <p><strong>Books:</strong> "The Rooms Chronicle," "Professional Housekeeping," "Leadership in Hospitality"</p>
+                <p><strong>Magazines:</strong> Hotel Management, Lodging Magazine, Housekeeping Solutions</p>
+                <p><strong>Websites:</strong> IEHA.org, HotelManagement.net, HospitalityNet.org</p>
+                <p><strong>Podcasts:</strong> Hospitality Daily, No Vacancy Podcast</p>
+            </div>
+            
+            <div class="section">
+                <h3>🎖️ Professional Certifications</h3>
+                <p><strong>CHESP:</strong> Certified Healthcare Environmental Services Professional</p>
+                <p><strong>IEHA Certifications:</strong> REH (Registered Executive Housekeeper), CEHM (Certified Environmental Housekeeping Manager)</p>
+                <p><strong>ISSA Certifications:</strong> CITS (Cleaning Industry Training Standard)</p>
+                <p><strong>Hospitality Degrees:</strong> Associate's or Bachelor's in Hospitality Management</p>
+            </div>
+            
+            <div class="section">
+                <h3>💡 Innovation Ideas</h3>
+                <ul>
+                    <li>Green cleaning initiatives and certifications</li>
+                    <li>Smart room technology integration</li>
+                    <li>Robotic vacuum systems</li>
+                    <li>UV sanitization devices</li>
+                    <li>Mobile guest communication apps</li>
+                    <li>Predictive maintenance systems</li>
+                    <li>AI-powered scheduling optimization</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>🌟 Final Words of Wisdom</h3>
+                <p><strong>Stay Humble:</strong> There's always more to learn. Listen to your team and guests.</p>
+                <p><strong>Be Consistent:</strong> Excellence is about daily habits, not occasional efforts.</p>
+                <p><strong>Lead with Heart:</strong> People don't care how much you know until they know how much you care.</p>
+                <p><strong>Never Stop Improving:</strong> Good is the enemy of great. Always look for ways to do better.</p>
+                <p><strong>Celebrate Wins:</strong> Recognize achievements, big and small. Success builds on success.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            const contents = document.querySelectorAll('.content');
+            const tabs = document.querySelectorAll('.tab');
+            
+            contents.forEach(c => c.classList.remove('active'));
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('checked', checkbox.checked);
+        }
+    </script>
+</body>
+</html>
